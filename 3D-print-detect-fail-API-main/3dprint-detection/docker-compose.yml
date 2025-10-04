@@ -1,0 +1,50 @@
+# docker-compose.yml
+version: "3.9"
+
+services:
+  # ------------------------------------------------------------
+  # FastAPI Backend Service
+  # ------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+    container_name: print-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # persist uploads & results
+      - ./uploads:/app/uploads
+      - ./results:/app/results
+      # persist SQLite DB (local development)
+      - ./backend/database.db:/app/backend/database.db
+      # mount YOLO model
+      - ./backend/best.pt:/app/backend/best.pt
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Bangkok
+    networks:
+      - app-net
+
+  # ------------------------------------------------------------
+  # Frontend NGINX Service
+  # ------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+    container_name: print-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Bangkok
+    networks:
+      - app-net
+
+# ------------------------------------------------------------
+# Shared Network
+# ------------------------------------------------------------
+networks:
+  app-net:
+    driver: bridge

@@ -1,0 +1,21 @@
+# --- FastAPI stack ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+python-multipart==0.0.9
+
+# --- Data validation ---
+pydantic==2.8.2
+
+# --- ML / Ultralytics YOLO (จะดึง torch อัตโนมัติ) ---
+ultralytics==8.2.0
+
+# --- Imaging ---
+opencv-python-headless==4.10.0.84
+Pillow==10.4.0
+
+# --- Database ---
+sqlalchemy
+databases[sqlite]
+
+# --- HTTP client ---
+httpx
